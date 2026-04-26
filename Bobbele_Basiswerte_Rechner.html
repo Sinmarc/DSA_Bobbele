@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bobbele Basiswerte Rechner</title>
+  <style>
+    :root {
+      --bg: #050304;
+      --panel: #120708;
+      --panel-2: #1c0b0d;
+      --text: #f5e8e8;
+      --muted: #b98f91;
+      --accent: #b11226;
+      --accent-2: #5d0710;
+      --border: rgba(177, 18, 38, 0.42);
+      --shadow: rgba(0, 0, 0, 0.62);
+      --radius: 18px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(177, 18, 38, 0.34), transparent 34rem),
+        radial-gradient(circle at top right, rgba(93, 7, 16, 0.45), transparent 30rem),
+        linear-gradient(145deg, #050304 0%, #100507 48%, #020101 100%);
+      padding: 24px;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; }
+
+    header {
+      margin-bottom: 24px;
+      padding: 28px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(18, 7, 8, 0.96), rgba(40, 6, 11, 0.78));
+      box-shadow: 0 18px 45px var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: 0.02em;
+    }
+
+    p { margin: 0; color: var(--muted); line-height: 1.55; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 850px) {
+      body { padding: 14px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(18, 7, 8, 0.92);
+      box-shadow: 0 18px 45px var(--shadow);
+      overflow: hidden;
+    }
+
+    .card h2 {
+      margin: 0;
+      padding: 18px 20px;
+      font-size: 1.1rem;
+      background: rgba(177, 18, 38, 0.15);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .content { padding: 20px; }
+
+    .section-title {
+      margin: 18px 0 10px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 800;
+    }
+
+    .section-title:first-child { margin-top: 0; }
+
+    .inputs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    label span {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.86rem;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 12px;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(177, 18, 38, 0.25);
+    }
+
+    input[type="number"] {
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      appearance: none;
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .options { grid-template-columns: 1fr; }
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 74px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--panel-2);
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
+    }
+
+    .checkbox-label span {
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .results { display: grid; gap: 12px; }
+
+    .result {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(28, 11, 13, 0.95), rgba(10, 3, 4, 0.9));
+    }
+
+    .result strong { font-size: 1.05rem; }
+
+    .result small {
+      display: block;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .result-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .mod-input {
+      width: 72px;
+      text-align: center;
+      padding: 10px 8px;
+    }
+
+    .value {
+      min-width: 64px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .formula {
+      margin-top: 18px;
+      padding: 16px;
+      border-left: 4px solid var(--accent);
+      background: rgba(177, 18, 38, 0.15);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.6;
+    }
+
+    .formula code {
+      color: var(--text);
+      background: rgba(0, 0, 0, 0.42);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 900;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff0f0;
+      padding: 11px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,.45);
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .note { margin-top: 14px; font-size: 0.9rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Bobbele Basiswerte Rechner</h1>
+      <p>Lieber ein Notfallplan, als in die Ecke geschissen.</p>
+    </header>
+
+    <section class="grid" aria-label="Rechner">
+      <div class="card">
+        <h2>Werte eintragen</h2>
+        <div class="content">
+          <div class="section-title">Eigenschaften</div>
+          <div class="inputs">
+            <label>MU <span>Mut</span><input id="mu" type="number" min="1" max="30" value="12"></label>
+            <label>KL <span>Klugheit</span><input id="kl" type="number" min="1" max="30" value="12"></label>
+            <label>IN <span>Intuition</span><input id="in" type="number" min="1" max="30" value="12"></label>
+            <label>CH <span>Charisma</span><input id="ch" type="number" min="1" max="30" value="12"></label>
+            <label>FF <span>Fingerfertigkeit</span><input id="ff" type="number" min="1" max="30" value="12"></label>
+            <label>GE <span>Gewandtheit</span><input id="ge" type="number" min="1" max="30" value="12"></label>
+            <label>KO <span>Konstitution</span><input id="ko" type="number" min="1" max="30" value="12"></label>
+            <label>KK <span>Körperkraft</span><input id="kk" type="number" min="1" max="30" value="12"></label>
+          </div>
+
+          <div class="section-title">Ressourcen & Rüstung</div>
+          <div class="inputs">
+            <label>LE <span>Lebensenergie</span><input id="le" type="number" min="0" max="99" value="30"></label>
+            <label>AsP <span>Astralpunkte</span><input id="asp" type="number" min="0" max="99" value="0"></label>
+            <label>KaP <span>Karmalpunkte</span><input id="kap" type="number" min="0" max="99" value="0"></label>
+            <label>BE <span>Behinderung</span><input id="be" type="number" min="0" max="20" value="0"></label>
+            <label>RS <span>Gesamtrüstungsschutz</span><input id="rs" type="number" min="0" max="30" value="0"></label>
+          </div>
+
+          <div class="options">
+            <label>Magische Verstärkung <span>Bonus auf RS</span><input id="magRsMod" type="number" min="0" max="30" value="0"></label>
+            <label class="checkbox-label"><input id="geweihteRuestung" type="checkbox"><span>Geweihte Rüstung</span></label>
+          </div>
+
+          <div class="footer-actions">
+            <button type="button" id="resetBtn">Standardwerte setzen</button>
+            <button type="button" class="secondary" id="copyBtn">Werte kopieren</button>
+          </div>
+          <p class="note" id="copyNote" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Berechnete Werte</h2>
+        <div class="content">
+          <div class="results">
+            <div class="result"><div><strong>Attacke-Basis</strong><small>(MU + GE + KK) / 5 + Mod.</small></div><div class="result-right"><input class="mod-input" id="atMod" type="number" min="-20" max="20" value="0"><div class="value" id="at">–</div></div></div>
+            <div class="result"><div><strong>Parade-Basis</strong><small>(IN + GE + KK) / 5 + Mod.</small></div><div class="result-right"><input class="mod-input" id="paMod" type="number" min="-20" max="20" value="0"><div class="value" id="pa">–</div></div></div>
+            <div class="result"><div><strong>Fernkampf-Basis</strong><small>(IN + FF + KK) / 5 + Mod.</small></div><div class="result-right"><input class="mod-input" id="fkMod" type="number" min="-20" max="20" value="0"><div class="value" id="fk">–</div></div></div>
+            <div class="result"><div><strong>Ausweichen</strong><small>((MU + IN + GE) / 5) − BE + Mod.</small></div><div class="result-right"><input class="mod-input" id="awMod" type="number" min="-20" max="20" value="0"><div class="value" id="aw">–</div></div></div>
+            <div class="result"><div><strong>Initiative-Basis</strong><small>(MU + MU + IN + GE) / 5 + Mod.</small></div><div class="result-right"><input class="mod-input" id="iniMod" type="number" min="-20" max="20" value="0"><div class="value" id="ini">–</div></div></div>
+          </div>
+
+          <div class="formula">
+            <strong>Rüstungsschutz:</strong><br>
+            Normal: <code id="rsNormal">0</code><br>
+            Gegen Dämonen: <code id="rsDaemonen">0</code><br>
+            Gegen Dämonen der Gegendomäne: <code id="rsGegendomaene">0</code>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ids = ["mu", "kl", "in", "ch", "ff", "ge", "ko", "kk", "le", "asp", "kap", "be", "rs", "magRsMod", "geweihteRuestung", "atMod", "paMod", "fkMod", "awMod", "iniMod"];
+
+    function n(id) {
+      const value = Number(document.getElementById(id).value);
+      return Number.isFinite(value) ? value : 0;
+    }
+
+    function round(value) { return Math.round(value); }
+    function setText(id, value) { document.getElementById(id).textContent = String(value); }
+
+    function calculate() {
+      const mu = n("mu");
+      const inVal = n("in");
+      const ff = n("ff");
+      const ge = n("ge");
+      const kk = n("kk");
+      const be = n("be");
+      const rs = n("rs");
+      const magRsMod = n("magRsMod");
+      const geweihteRuestung = document.getElementById("geweihteRuestung").checked;
+
+      setText("at", round((mu + ge + kk) / 5) + n("atMod"));
+      setText("pa", round((inVal + ge + kk) / 5) + n("paMod"));
+      setText("fk", round((inVal + ff + kk) / 5) + n("fkMod"));
+      setText("aw", round((mu + inVal + ge) / 5) - be + n("awMod"));
+      setText("ini", round((mu + mu + inVal + ge) / 5) + n("iniMod"));
+
+      const rsNormal = rs + magRsMod;
+      setText("rsNormal", rsNormal);
+      setText("rsDaemonen", rsNormal + (geweihteRuestung ? 4 : 0));
+      setText("rsGegendomaene", rsNormal + (geweihteRuestung ? 9 : 0));
+    }
+
+    ids.forEach(id => {
+      const element = document.getElementById(id);
+      const eventName = element.type === "checkbox" ? "change" : "input";
+      element.addEventListener(eventName, calculate);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const defaults = { mu: 12, kl: 12, in: 12, ch: 12, ff: 12, ge: 12, ko: 12, kk: 12, le: 30, asp: 0, kap: 0, be: 0, rs: 0, magRsMod: 0, geweihteRuestung: false, atMod: 0, paMod: 0, fkMod: 0, awMod: 0, iniMod: 0 };
+      Object.entries(defaults).forEach(([id, value]) => {
+        const element = document.getElementById(id);
+        if (element.type === "checkbox") element.checked = value;
+        else element.value = value;
+      });
+      document.getElementById("copyNote").textContent = "";
+      calculate();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = [
+        `MU ${n("mu")}, KL ${n("kl")}, IN ${n("in")}, CH ${n("ch")}, FF ${n("ff")}, GE ${n("ge")}, KO ${n("ko")}, KK ${n("kk")}`,
+        `LE ${n("le")}, AsP ${n("asp")}, KaP ${n("kap")}, BE ${n("be")}, RS ${n("rs")}`,
+        `AT-Basis ${document.getElementById("at").textContent}`,
+        `PA-Basis ${document.getElementById("pa").textContent}`,
+        `FK-Basis ${document.getElementById("fk").textContent}`,
+        `Ausweichen ${document.getElementById("aw").textContent}`,
+        `INI-Basis ${document.getElementById("ini").textContent}`,
+        `RS normal ${document.getElementById("rsNormal").textContent}`,
+        `RS gegen Dämonen ${document.getElementById("rsDaemonen").textContent}`,
+        `RS gegen Dämonen der Gegendomäne ${document.getElementById("rsGegendomaene").textContent}`
+      ].join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyNote").textContent = "Werte wurden in die Zwischenablage kopiert.";
+      } catch {
+        document.getElementById("copyNote").textContent = "Kopieren nicht möglich. Markiere die Werte manuell.";
+      }
+    });
+
+    calculate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nadjas Hort des Bösen</title>
+  <style>
+    :root {
+      --bg: #050304;
+      --panel: #120708;
+      --panel-2: #1c0b0d;
+      --text: #f5e8e8;
+      --muted: #b98f91;
+      --accent: #b11226;
+      --accent-2: #5d0710;
+      --border: rgba(177, 18, 38, 0.42);
+      --shadow: rgba(0, 0, 0, 0.62);
+      --radius: 18px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(177, 18, 38, 0.34), transparent 34rem),
+        radial-gradient(circle at top right, rgba(93, 7, 16, 0.45), transparent 30rem),
+        linear-gradient(145deg, #050304 0%, #100507 48%, #020101 100%);
+      padding: 22px;
+    }
+
+    .wrap {
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 22px;
+      padding: 26px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(18, 7, 8, 0.96), rgba(40, 6, 11, 0.78));
+      box-shadow: 0 18px 45px var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      letter-spacing: 0.02em;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff0f0;
+      padding: 11px 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,.45);
+    }
+
+    button.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .characters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 1280px) {
+      .characters { grid-template-columns: repeat(2, minmax(280px, 1fr)); }
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 12px; }
+      .characters { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(18, 7, 8, 0.92);
+      box-shadow: 0 18px 45px var(--shadow);
+      overflow: hidden;
+    }
+
+    .card h2 {
+      margin: 0;
+      padding: 16px 18px;
+      font-size: 1.35rem;
+      background: rgba(177, 18, 38, 0.15);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .content {
+      padding: 16px;
+    }
+
+    .section-title {
+      margin: 18px 0 10px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-weight: 800;
+    }
+
+    .section-title:first-child { margin-top: 0; }
+
+    .inputs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    label {
+      display: grid;
+      gap: 5px;
+      font-weight: 800;
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    label span {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.76rem;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 10px 10px;
+      font: inherit;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(177, 18, 38, 0.25);
+    }
+
+    input[type="number"] {
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      appearance: none;
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--panel-2);
+      cursor: pointer;
+      grid-column: span 2;
+    }
+
+    .checkbox-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+    }
+
+    .checkbox-label span {
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .results {
+      display: grid;
+      gap: 8px;
+    }
+
+    .result {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(28, 11, 13, 0.95), rgba(10, 3, 4, 0.9));
+    }
+
+    .result strong {
+      display: block;
+      font-size: 0.94rem;
+    }
+
+    .result small {
+      display: block;
+      color: var(--muted);
+      margin-top: 2px;
+      font-size: 0.72rem;
+      line-height: 1.25;
+    }
+
+    .result-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .mod-input {
+      width: 54px;
+      text-align: center;
+      padding: 8px 6px;
+    }
+
+    .value {
+      min-width: 42px;
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .armor {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 12px;
+      border-left: 4px solid var(--accent);
+      background: rgba(177, 18, 38, 0.15);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .armor-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .armor code {
+      color: var(--text);
+      background: rgba(0, 0, 0, 0.42);
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Nadjas Hort des Bösen</h1>
+      <p>Lieber ein Notfallplan, als in die Ecke geschissen.</p>
+      <div class="toolbar">
+        <button type="button" id="resetBtn">Alle Standardwerte setzen</button>
+        <button type="button" class="secondary" id="copyBtn">Gesamtübersicht kopieren</button>
+      </div>
+      <p class="note" id="copyNote" aria-live="polite"></p>
+    </header>
+
+    <section class="characters" id="characters" aria-label="Charakterübersicht"></section>
+  </main>
+
+  <script>
+    const characterNames = ["Praiodan", "Utharia", "Terrosch", "Rashimold"];
+
+    const fields = [
+      ["mu", "MU", "Mut", 12, 1, 30],
+      ["kl", "KL", "Klugheit", 12, 1, 30],
+      ["in", "IN", "Intuition", 12, 1, 30],
+      ["ch", "CH", "Charisma", 12, 1, 30],
+      ["ff", "FF", "Fingerfertigkeit", 12, 1, 30],
+      ["ge", "GE", "Gewandtheit", 12, 1, 30],
+      ["ko", "KO", "Konstitution", 12, 1, 30],
+      ["kk", "KK", "Körperkraft", 12, 1, 30],
+      ["be", "BE", "Behinderung", 0, 0, 20],
+      ["rs", "RS", "Gesamtrüstungsschutz", 0, 0, 30],
+      ["le", "LE", "Lebensenergie", 30, 0, 99],
+      ["asp", "AsP", "Astralpunkte", 0, 0, 99],
+      ["kap", "KaP", "Karmalpunkte", 0, 0, 99]
+    ];
+
+    const modFields = [
+      ["atMod", "Attacke-Basis", "(MU + GE + KK) / 5 + Mod."],
+      ["paMod", "Parade-Basis", "(IN + GE + KK) / 5 + Mod."],
+      ["fkMod", "Fernkampf-Basis", "(IN + FF + KK) / 5 + Mod."],
+      ["awMod", "Ausweichen", "((MU + IN + GE) / 5) − BE + Mod."],
+      ["iniMod", "Initiative-Basis", "(MU + MU + IN + GE) / 5 + Mod."]
+    ];
+
+    function id(charIndex, key) {
+      return `c${charIndex}_${key}`;
+    }
+
+    function n(charIndex, key) {
+      const element = document.getElementById(id(charIndex, key));
+      const value = Number(element.value);
+      return Number.isFinite(value) ? value : 0;
+    }
+
+    function round(value) {
+      return Math.round(value);
+    }
+
+    function setText(charIndex, key, value) {
+      document.getElementById(id(charIndex, key)).textContent = String(value);
+    }
+
+    function buildCharacterCard(name, charIndex) {
+      const propertyInputs = fields.map(([key, label, description, value, min, max]) => `
+        <label>${label} <span>${description}</span><input id="${id(charIndex, key)}" type="number" min="${min}" max="${max}" value="${value}"></label>
+      `).join("");
+
+      const resultRows = modFields.map(([modKey, title, formula]) => {
+        const resultKey = modKey.replace("Mod", "");
+        return `
+          <div class="result">
+            <div><strong>${title}</strong><small>${formula}</small></div>
+            <div class="result-right">
+              <input class="mod-input" id="${id(charIndex, modKey)}" type="number" min="-20" max="20" value="0" aria-label="${title} Modifikator für ${name}">
+              <div class="value" id="${id(charIndex, resultKey)}">–</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <article class="card" data-character-index="${charIndex}">
+          <h2>${name}</h2>
+          <div class="content">
+            <div class="section-title">Eigenschaften, Ressourcen & Rüstung</div>
+            <div class="inputs">
+              ${propertyInputs}
+            </div>
+
+            <div class="section-title">Rüstungsmodifikatoren</div>
+            <div class="inputs">
+              <label>Magische Verstärkung <span>Bonus auf RS</span><input id="${id(charIndex, "magRsMod")}" type="number" min="0" max="30" value="0"></label>
+              <label class="checkbox-label"><input id="${id(charIndex, "geweihteRuestung")}" type="checkbox"><span>Geweihte Rüstung</span></label>
+            </div>
+
+            <div class="section-title">Basiswerte</div>
+            <div class="results">
+              ${resultRows}
+            </div>
+
+            <div class="armor">
+              <div class="armor-row"><span>RS normal</span><code id="${id(charIndex, "rsNormal")}">0</code></div>
+              <div class="armor-row"><span>RS gegen Dämonen</span><code id="${id(charIndex, "rsDaemonen")}">0</code></div>
+              <div class="armor-row"><span>RS gegen Dämonen der Gegendomäne</span><code id="${id(charIndex, "rsGegendomaene")}">0</code></div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function calculateCharacter(charIndex) {
+      const mu = n(charIndex, "mu");
+      const inVal = n(charIndex, "in");
+      const ff = n(charIndex, "ff");
+      const ge = n(charIndex, "ge");
+      const kk = n(charIndex, "kk");
+      const be = n(charIndex, "be");
+      const rs = n(charIndex, "rs");
+      const magRsMod = n(charIndex, "magRsMod");
+      const geweihteRuestung = document.getElementById(id(charIndex, "geweihteRuestung")).checked;
+
+      const at = round((mu + ge + kk) / 5) + n(charIndex, "atMod");
+      const pa = round((inVal + ge + kk) / 5) + n(charIndex, "paMod");
+      const fk = round((inVal + ff + kk) / 5) + n(charIndex, "fkMod");
+      const aw = round((mu + inVal + ge) / 5) - be + n(charIndex, "awMod");
+      const ini = round((mu + mu + inVal + ge) / 5) + n(charIndex, "iniMod");
+
+      setText(charIndex, "at", at);
+      setText(charIndex, "pa", pa);
+      setText(charIndex, "fk", fk);
+      setText(charIndex, "aw", aw);
+      setText(charIndex, "ini", ini);
+
+      const rsNormal = rs + magRsMod;
+      const rsDaemonen = rsNormal + (geweihteRuestung ? 4 : 0);
+      const rsGegendomaene = rsNormal + (geweihteRuestung ? 9 : 0);
+
+      setText(charIndex, "rsNormal", rsNormal);
+      setText(charIndex, "rsDaemonen", rsDaemonen);
+      setText(charIndex, "rsGegendomaene", rsGegendomaene);
+    }
+
+    function calculateAll() {
+      characterNames.forEach((_, index) => calculateCharacter(index));
+    }
+
+    function resetAll() {
+      characterNames.forEach((_, charIndex) => {
+        fields.forEach(([key, , , value]) => {
+          document.getElementById(id(charIndex, key)).value = value;
+        });
+        ["magRsMod", "atMod", "paMod", "fkMod", "awMod", "iniMod"].forEach(key => {
+          document.getElementById(id(charIndex, key)).value = 0;
+        });
+        document.getElementById(id(charIndex, "geweihteRuestung")).checked = false;
+      });
+      document.getElementById("copyNote").textContent = "";
+      calculateAll();
+    }
+
+    function characterSummary(charIndex) {
+      const name = characterNames[charIndex];
+      return [
+        `${name}`,
+        `MU ${n(charIndex, "mu")}, KL ${n(charIndex, "kl")}, IN ${n(charIndex, "in")}, CH ${n(charIndex, "ch")}, FF ${n(charIndex, "ff")}, GE ${n(charIndex, "ge")}, KO ${n(charIndex, "ko")}, KK ${n(charIndex, "kk")}, BE ${n(charIndex, "be")}, RS ${n(charIndex, "rs")}`,
+        `LE ${n(charIndex, "le")}, AsP ${n(charIndex, "asp")}, KaP ${n(charIndex, "kap")}`,
+        `AT ${document.getElementById(id(charIndex, "at")).textContent}, PA ${document.getElementById(id(charIndex, "pa")).textContent}, FK ${document.getElementById(id(charIndex, "fk")).textContent}, AW ${document.getElementById(id(charIndex, "aw")).textContent}, INI ${document.getElementById(id(charIndex, "ini")).textContent}`,
+        `RS normal ${document.getElementById(id(charIndex, "rsNormal")).textContent}, RS Dämonen ${document.getElementById(id(charIndex, "rsDaemonen")).textContent}, RS Gegendomäne ${document.getElementById(id(charIndex, "rsGegendomaene")).textContent}`
+      ].join("\n");
+    }
+
+    document.getElementById("characters").innerHTML = characterNames
+      .map((name, index) => buildCharacterCard(name, index))
+      .join("");
+
+    document.querySelectorAll("input").forEach(input => {
+      const eventName = input.type === "checkbox" ? "change" : "input";
+      input.addEventListener(eventName, calculateAll);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = characterNames.map((_, index) => characterSummary(index)).join("\n\n---\n\n");
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyNote").textContent = "Gesamtübersicht wurde in die Zwischenablage kopiert.";
+      } catch {
+        document.getElementById("copyNote").textContent = "Kopieren nicht möglich. Markiere die Werte manuell.";
+      }
+    });
+
+    calculateAll();
+  </script>
+</body>
+</html>
